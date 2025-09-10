@@ -22,17 +22,19 @@ def main():
     @note na
     """
 
-    print("WDBS Analysis\n")
+    print("WDBC Analysis\n")
     
     # Load breast cancer dataset from sklearn
     data = load_breast_cancer()
 
     # Convert the dataset to a pandas DataFrame
     df = pd.DataFrame(data.data, columns=data.feature_names)
-
-    # Display the DataFrame
-    print(df.head())
     
+    # Display the shape, head, and tail to verify
+    # the data loaded properly.
+    print(df.shape)
+    print(df.head())
+    print(df.tail())
         
 if __name__ == "__main__":
     main()
