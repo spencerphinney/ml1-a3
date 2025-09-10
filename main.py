@@ -5,3 +5,12 @@
 #          instructive data set, analyze and
 #          process it.
 # #################################################
+
+import pandas as pd
+from sklearn.datasets import load_breast_cancer
+
+def main():
+    print("WDBS Analysis\n")
+    
+if __name__ == "__main__":
+    main()
