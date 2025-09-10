@@ -24,6 +24,15 @@ def main():
 
     print("WDBC Analysis\n")
     
+    # Load labels that correspond to features line for line
+    # to verify label data using shape, head and tail statements
+    # The labels are B for benign and M for malignant
+    labels = pd.read_csv('wdbc-labels.csv', header=None)
+    print(labels.shape)
+    print(labels.head())
+    print(labels.tail())
+
+    
     # Load breast cancer dataset from sklearn
     data = load_breast_cancer()
 
@@ -35,6 +44,7 @@ def main():
     print(df.shape)
     print(df.head())
     print(df.tail())
+    
         
 if __name__ == "__main__":
     main()
