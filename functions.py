@@ -95,7 +95,6 @@ def save_stats(stats, filename="stats.csv"):
 
     @return na
     """
-    import pandas as pd
 
     # Convert the dictionary to a DataFrame
     df_stats = pd.DataFrame({
