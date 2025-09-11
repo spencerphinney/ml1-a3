@@ -9,6 +9,7 @@
 import pandas as pd
 from sklearn.datasets import load_breast_cancer
 import functions as fn
+from pathlib import Path
 
 def main():
     """
@@ -23,6 +24,10 @@ def main():
     4. Adds the labels to the DataFrame as a new column called 'label'.
     5. Prints the shape, head, and tail of the DataFrame to verify that 
        the data was loaded and joined correctly.
+    6. Calls basic_stats() to compute statistics (min, max, mean, std) 
+       for numeric columns.
+    7. Calls print_stats() to display the statistics dictionary in a readable format.
+    8. Calls save_stats() to save the statistics to 'stats.csv' for external review.
 
     @param na : na
 
@@ -30,8 +35,8 @@ def main():
 
     @exception na : na
 
-    @note This function is intended as the starting point for further 
-          analysis, such as computing basic statistics and saving results.
+    @note This function serves as the main workflow driver for data loading, 
+      analysis, and saving results using functions defined in functions.py.
     """
 
     print("WDBC Analysis\n")
@@ -67,6 +72,10 @@ def main():
     
     # Print stats nicely
     fn.print_stats(stats)
+    
+    # Save stats to CSV safely using Path
+    stats_file = Path("stats.csv")
+    fn.save_stats(stats, filename=stats_file)
     
         
 if __name__ == "__main__":
