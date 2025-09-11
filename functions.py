@@ -84,3 +84,26 @@ def print_stats(stats):
     print("\nStandard deviations:")
     for col, val in stats['stds'].items():
         print(f"  {col}: {val}")
+
+
+def save_stats(stats, filename="stats.csv"):
+    """
+    Saves the stats dictionary to a CSV using Pandas (bonus method).
+
+    @param stats : dictionary containing stats computed by basic_stats()
+    @param filename : name of the CSV file to save (default "stats.csv")
+
+    @return na
+    """
+    import pandas as pd
+
+    # Convert the dictionary to a DataFrame
+    df_stats = pd.DataFrame({
+        'Min': stats['mins'],
+        'Max': stats['maxs'],
+        'Mean': stats['means'],
+        'Std': stats['stds']
+    })
+
+    # Save to CSV (labels are row index)
+    df_stats.to_csv(filename)
