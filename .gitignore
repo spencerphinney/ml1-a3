@@ -21,3 +21,6 @@ venv/
 
 #ignore datasets
 datasets/
+
+#ignore generated csv output hardcoded as "stats"
+stats.csv
