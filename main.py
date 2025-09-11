@@ -36,11 +36,11 @@ def main():
 
     print("WDBC Analysis\n")
     
-    
-    
+     
     # Load labels that correspond to features line for line
     # The labels are B for benign and M for malignant
     labels = pd.read_csv('wdbc-labels.csv', header=None)
+    
   
     # Load breast cancer dataset from sklearn
     data = load_breast_cancer()
@@ -65,13 +65,8 @@ def main():
     # one less than the last column. 
     stats = fn.basic_stats(df.iloc[:, :-1])
     
-    stats['num_rows'] = df.shape[0]
-    stats['num_columns'] = df.shape[1]
-    stats['column_names'] = df.columns.tolist()
-    stats['mins'] = df.min().to_dict()
-    print(stats)
-    
-    
+    # Print stats nicely
+    fn.print_stats(stats)
     
         
 if __name__ == "__main__":
